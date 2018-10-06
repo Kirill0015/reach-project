@@ -37,8 +37,8 @@ class YoutubeScraper:
     @staticmethod
     def extract_json_data(html):
         soup = BeautifulSoup(html, 'html.parser')
-        count = soup.find(id='subscriber-count')
-        print("count:", count)
+        count = soup.find('span', class_='yt-subscription-button-subscriber-count-branded-horizontal subscribed yt-uix-tooltip')["title"]
+        print("YOUTUBE count:", count)
         return count
 
     def scrape_youtube_followers(self, youtube_handle):
