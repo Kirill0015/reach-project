@@ -3,6 +3,8 @@ import $ from 'jquery';
 import jQuery from 'jquery'
 import {geolocated, geoPropTypes} from 'react-geolocated';
 import StackedBar from './Stacked';
+import ReachPercentagesTable from './ReachPercentagesTable';
+import Gallery from './Gallery';
 import axios from 'axios';
 
 
@@ -51,6 +53,7 @@ const username = this.props.loggedInAs;
        longitude: position.coords.longitude ,
        latitude: position.coords.latitude
      })
+
      formData.append('latitude', self.state.latitude);
      formData.append('longitude', self.state.longitude);
      var session_url = 'http://localhost:8080/social_reach/jwt_login/';
@@ -80,51 +83,18 @@ const username = this.props.loggedInAs;
 })})})
 
    }
-
-
   });
 }
 
 
-
-
-
-
   render(){
-        console.log(this.props.coords);
 
+    console.log(this.props.coords);
 
     const commaNumber = require('comma-number')
 
-
-
-
-    const imageStyle = {backgroundImage: `url(${this.props.data.picture_six})`}
-    const imageStyle2 = { backgroundImage: `url(${this.props.data.picture_two})`}
-    const imageStyle3 = {backgroundImage: `url(${this.props.data.picture_three})`}
-    const imageStyle4 = {backgroundImage: `url(${this.props.data.picture_four})`}
-    const imageStyle5 = {backgroundImage: `url(${this.props.data.picture_five})`}
-    const imageStyle6 = {backgroundImage: `url(${this.props.data.picture})`}
-    const imageArray = [this.props.data.picture, this.props.data.picture_two, this.props.data.picture_three, this.props.data.picture_four, this.props.data.picture_five, this.props.data.picture_six]
-    console.log(imageArray);
-    console.log("PHOTO 1", this.props.data.picture);
-    console.log("PHOTO 2", this.props.data.picture_two);
-    console.log("PHOTO 3", this.props.data.picture_three);
-    console.log("PHOTO 4", this.props.data.picture_four);
-    console.log("PHOTO 5", this.props.data.picture_five);
-    console.log("PHOTO 6", this.props.data.picture_six);
     var getAge = require('get-age');
     var age = getAge(this.props.data.date_of_birth);
-
-    var galleryElements = imageArray.filter(image => image !== null) ;
-    console.log(galleryElements);
-    const GalleryDots = galleryElements.map(image =>{
-      var dot = `slide-dot-` + imageArray.indexOf(image)
-      return (
-          <label for={dot}> </label>)
-    })
-
-      // )
 
 
 //ternary to either display profile or log in message
@@ -140,29 +110,11 @@ const username = this.props.loggedInAs;
         </fieldset>
 
       {/* PHOTO CAROUSEL */}
-          <div class="slider-container">
-            <div class="slider-menu">
-              {GalleryDots }
-            </div>
+      <Gallery
 
-             <input id="slide-dot-0" type="radio" name="slides"></input>
-            <div class="slide slide-1" style={imageStyle}></div>
+      data={this.props.data}
 
-            <input id="slide-dot-1" type="radio" name="slides"></input>
-             <div class="slide slide-2" style={imageStyle2}></div>
-
-             <input id="slide-dot-2" type="radio" name="slides"></input>
-             <div class="slide slide-3" style={imageStyle3}></div>
-
-             <input id="slide-dot-3" type="radio" name="slides"></input>
-             <div class="slide slide-4" style={imageStyle4}></div>
-
-             <input id="slide-dot-4" type="radio" name="slides"></input>
-             <div class="slide slide-5" style={imageStyle5}></div>
-
-             <input id="slide-dot-5" type="radio" name="slides"></input>
-             <div class="slide slide-6" style={imageStyle6}></div>
-           </div>
+      />
            <br></br>
 
 
@@ -171,38 +123,15 @@ const username = this.props.loggedInAs;
 
 
           {/* REACH STATS (I.E PERCENTAGE INFO-GRAPHIC) */}
-          <div className="reach-stats">
-          <div className="reach_table">
-          <ul class="os-percentages horizontal-list">
-              <li>
-                {/* <p class="youtube os scnd-font-color">Youtube</p> */}
-                <p class="youtube os scnd-font-color"><img src="../images/app_images/youtube-icon.png" height="30" width="30"></img></p>
-                <p class="os-percentage">{Math.floor((100/this.total_reach()) * this.youtube_followers())}<sup>%</sup></p>
-              </li>
-              <li>
-                <p class="twitter os scnd-font-color"><img src="../images/app_images/twitter-icon.png" height="30" width="30"></img></p>
-                <p class="os-percentage">{Math.floor((100/this.total_reach()) * this.twitter_followers())}<sup>%</sup></p>
-              </li>
-              <li>
-                <p class="instagram os scnd-font-color"><img src="../images/app_images/instagram-icon.png" height="30" width="30"></img></p>
-                <p class="os-percentage">{Math.floor((100/this.total_reach()) * this.instagram_followers())}<sup>%</sup></p>
-              </li>
-              <li>
-                <p class="facebook os scnd-font-color"><img src="../images/app_images/facebook-icon.png" height="30" width="30"></img></p>
-                <p class="os-percentage">0<sup>%</sup></p>
-              </li>
-              <li>
-                <p class="snapchat os scnd-font-color"><img src="../images/app_images/snapchat-icon.png" height="30" width="30"></img></p>
-                <p class="os-percentage">0<sup>%</sup></p>
-              </li>
-              <li>
-                <p class="spotify os scnd-font-color"><img src="../images/app_images/spotify-icon.png" height="30" width="30"></img></p>
-                <p class="os-percentage">0<sup>%</sup></p>
-              </li>
-          </ul>
-          </div>
 
-        </div>
+          <ReachPercentagesTable
+
+           total_reach={this.total_reach()}
+           youtube_followers={this.youtube_followers()}
+           instagram_followers={this.instagram_followers()}
+           twitter_followers={this.twitter_followers()}
+
+          / >
 
 
         {/* DISPLAY HOMETOWN & BIO OF USER*/}
@@ -233,8 +162,6 @@ const username = this.props.loggedInAs;
     </div>
 
     )
-
-
   }
 }
 
